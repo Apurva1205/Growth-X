@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apurva Ravikar Chavan — GrowthX Application</title>
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --card:#121827;
+      --muted:#93a4bf;
+      --text:#e8eefc;
+      --accent:#7c9cff;
+      --chip:#1b2540;
+      --good:#c8f36a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1000px 600px at 10% -10%, #1b2440 0, transparent 60%), var(--bg);
+      color: var(--text);
+      line-height:1.6;
+    }
+    header{
+      padding:48px 20px 16px;
+      max-width:1000px; margin:0 auto;
+    }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 12px; border-radius:999px; background:var(--chip);
+      color:var(--muted); font-size:14px; letter-spacing:.2px;
+    }
+    h1{
+      margin:12px 0 8px; font-size:34px; letter-spacing:.2px;
+      background: linear-gradient(90deg, var(--text), #bcd1ff);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .sub{color:var(--muted); margin-top:0}
+    .links{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px}
+    .links a{
+      text-decoration:none; color:var(--accent); background:#0e1630;
+      padding:8px 12px; border:1px solid #243157; border-radius:10px; font-weight:600;
+    }
+    main{max-width:1000px; margin:0 auto; padding:12px 20px 60px}
+    .grid{display:grid; grid-template-columns:1.2fr .8fr; gap:22px}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} }
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.08)), var(--card);
+      border:1px solid #223055; border-radius:18px; padding:18px 18px 6px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    h2{font-size:20px; margin:0 0 8px}
+    h3{font-size:16px; margin:18px 0 8px; color:#cdd9ff}
+    .q{color:#c9d4ff; font-weight:600; margin-top:16px}
+    .a{margin:6px 0 0}
+    ul{margin:6px 0 10px 22px}
+    li{margin:4px 0}
+    .chips{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 2px}
+    .chip{background:var(--chip); color:#c9d4ff; padding:4px 10px; border-radius:999px; font-size:12px; border:1px solid #2c3b68}
+    .kpi{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
+    .kpi div{background:#0e1630; border:1px solid #243157; border-radius:14px; padding:10px}
+    .kpi b{display:block; font-size:20px; color:var(--good)}
+    footer{max-width:1000px; margin:20px auto 60px; color:var(--muted); text-align:center; font-size:13px}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:13px; background:#0e1630; padding:2px 6px; border-radius:6px; border:1px solid #26325a}
+  </style>
+</head>
+<body>
+  <header>
+    <span class="pill">📈 GrowthX Application</span>
+    <h1>Apurva Ravikar Chavan</h1>
+    <p class="sub">Data Scientist • ML Engineer — end-to-end ML, analytics, experimentation, and production pipelines.</p>
+    <div class="links">
+      <a href="mailto:apurvachavan125@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/apurvachavan125/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Apurva1205" target="_blank" rel="noopener">GitHub</a>
+      <a href="#answers">Skip to Answers ↓</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2 id="answers">Short Answers</h2>
+
+      <p class="q">1) Describe a project where you worked with a large, complex dataset. How did you approach the analysis, and what methodologies did you use to create predictive models?</p>
+      <div class="a">
+        <p><b>Energy Load Forecasting (utility-scale)</b>: I built daily & hourly demand forecasts from multi-year telemetry + weather (hundreds of millions of rows after joins). My approach:</p>
+        <ul>
+          <li><b>Data design</b>: columnar storage (Parquet on S3), partitioning by date/region, and robust data contracts; validation checks for null spikes and schema drift.</li>
+          <li><b>Feature pipeline</b>: calendar/seasonality, holiday proximity, temperature lags, humidity/heat-index, autoregressive lags; windowed aggregations for recent trend.</li>
+          <li><b>Modeling</b>: baseline ARIMA & Prophet; then <span class="mono">LSTM</span> for sequence patterns and <span class="mono">GBM (XGBoost/LightGBM)</span> for tabular features.</li>
+          <li><b>Evaluation</b>: rolling-origin backtests across weather regimes; MAPE/MAE by segment; cost-weighted loss to reflect planning penalties.</li>
+          <li><b>Ops</b>: containerized inference, scheduled retrains, and dashboards for error attribution.</li>
+        </ul>
+        <p><b>Outcome</b>: reliable forecasts that supported planning and anomaly detection, with documented CI/CD and monitoring for data quality/drift.</p>
+      </div>
+
+      <p class="q">2) Give an example of a machine learning technique you've implemented to solve a business problem. What tools did you use, and how did you ensure the model's performance aligned with business goals?</p>
+      <div class="a">
+        <p><b>ATS-aware Resume–Job Matching</b>: I shipped a <span class="mono">sentence-transformers</span> based parser + retrieval model that compared candidate resumes to role descriptions, surfaced missing skills, and generated a match score.</p>
+        <ul>
+          <li><b>Stack</b>: Python (<span class="mono">pandas, scikit-learn</span>), <span class="mono">PyTorch</span> embeddings, vector search, and FastAPI for real-time scoring.</li>
+          <li><b>Modeling</b>: two-tower embeddings + logistic re-ranker for calibration; class-imbalance handling via focal loss & stratified sampling.</li>
+          <li><b>Alignment</b>: defined product KPIs with stakeholders (top-k recall, recruiter accept rate, time-to-shortlist). I built an eval harness with holdout roles and A/B tested score thresholds in the UI.</li>
+          <li><b>Governance</b>: experiment tracking, inference cost monitoring, and clear failure cases surfaced in dashboards.</li>
+        </ul>
+        <p><b>Impact</b>: improved matching quality and reduced manual screening effort while keeping latency predictable for live use.</p>
+      </div>
+
+      <p class="q">3) What approaches do you use to keep up with the latest developments in LLM evaluation and prompt engineering?</p>
+      <div class="a">
+        <ul>
+          <li><b>Hands-on evals</b>: build lightweight eval harnesses (task-specific rubrics + golden sets), run regression suites on prompt changes, and track <span class="mono">quality × cost</span> over time.</li>
+          <li><b>Reading & repos</b>: follow evaluation papers (APE, Arena-style head-to-head, rubric-guided grading) and maintain reproducible notebooks to re-implement ideas on small corpora.</li>
+          <li><b>Communities</b>: keep up via model provider blogs/changelogs, conference proceedings, and issue trackers of leading eval frameworks.</li>
+          <li><b>Operational guardrails</b>: progressive disclosure of tool-use, reversible actions in agents, and red-team prompts to probe failure modes before rollout.</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Role Fit — Why Me</h2>
+      <div class="chips">
+        <span class="chip">End-to-end ML</span>
+        <span class="chip">Experimentation</span>
+        <span class="chip">Taxonomy & Sampling</span>
+        <span class="chip">LLM Evals</span>
+        <span class="chip">SQL & Python</span>
+      </div>
+      <h3>Highlights</h3>
+      <ul>
+        <li>Production ML (forecasting, retrieval, classification) with CI/CD and monitoring.</li>
+        <li>Designed datasets, labels, and sampling strategies for consistent measurement.</li>
+        <li>Built KPI dashboards and communicated results to technical & non-technical stakeholders.</li>
+      </ul>
+
+      <h3>Signals from Past Work</h3>
+      <ul>
+        <li>Reduced compute cost with resource-efficient model serving and containers.</li>
+        <li>Authored clear docs and owned deployment pipelines end-to-end.</li>
+      </ul>
+
+      <div class="kpi">
+        <div><b>►</b> Reliable backtests</div>
+        <div><b>►</b> Eval harnesses</div>
+        <div><b>►</b> Cost controls</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Built by Apurva • Last updated automatically
+  </footer>
+</body>
+</html>
